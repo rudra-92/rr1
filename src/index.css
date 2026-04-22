@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@plugin "tailwindcss-animate";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-background: #000000;
+  --color-foreground: #ffffff;
+  
+  --color-card: rgba(0, 0, 0, 0.4);
+  --color-card-foreground: #ffffff;
+  
+  --color-popover: #0a0a0a;
+  --color-popover-foreground: #ffffff;
+  
+  --color-primary: #3b82f6;
+  --color-primary-foreground: #ffffff;
+  
+  --color-secondary: rgba(255, 255, 255, 0.05);
+  --color-secondary-foreground: #ffffff;
+  
+  --color-muted: rgba(255, 255, 255, 0.02);
+  --color-muted-foreground: #71717a;
+  
+  --color-accent: rgba(255, 255, 255, 0.05);
+  --color-accent-foreground: #ffffff;
+  
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #ffffff;
+  
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-input: rgba(255, 255, 255, 0.05);
+  --color-ring: rgba(59, 130, 246, 0.5);
+}
+
+:root {
+  --background: #000000;
+  --foreground: #ffffff;
+  --card: rgba(0, 0, 0, 0.4);
+  --card-foreground: #ffffff;
+  --primary: #3b82f6;
+  --primary-foreground: #ffffff;
+  --muted: rgba(255, 255, 255, 0.02);
+  --muted-foreground: #71717a;
+  --border: rgba(255, 255, 255, 0.05);
+  --input: rgba(255, 255, 255, 0.02);
+  --ring: rgba(59, 130, 246, 0.5);
+  --radius: 28px;
+}
+
+@layer base {
+  html, body {
+    background-color: #05070a !important;
+    color: #ffffff !important;
+    @apply antialiased;
+  }
+  
+  body {
+    background: 
+      radial-gradient(circle at 10% 10%, #0c1222 0%, transparent 45%),
+      radial-gradient(circle at 90% 90%, #0a101f 0%, transparent 45%),
+      #05070a !important;
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  * {
+    border-color: var(--border);
+  }
+}
+
+/* Obsidian Glass Utilities */
+.glass-card {
+  @apply bg-black/40 backdrop-blur-[40px] border border-white/5 rounded-[28px] shadow-[0_24px_48px_-12px_rgba(0,0,0,1)];
+}
+
+.glass-header {
+  @apply bg-black/60 backdrop-blur-3xl border-b border-white/5 shadow-2xl;
+}
+
+.glass-pill {
+  @apply bg-white/5 backdrop-blur-2xl border border-white/5 rounded-full shadow-lg hover:bg-white/10 transition-all;
+}
+
+.glass-input {
+  @apply bg-white/[0.02] backdrop-blur-2xl border border-white/10 text-white placeholder:text-slate-700 focus:bg-white/[0.04] focus:border-blue-500/30 focus:ring-8 focus:ring-blue-500/5 shadow-inner transition-all;
+}
+
+.badge-best-value {
+  background: linear-gradient(135deg, #0ea5e9, #2dd4bf);
+  @apply text-white font-bold uppercase tracking-wider shadow-lg;
+}
+
+.price-accent {
+  @apply font-mono font-bold tracking-tight text-emerald-400;
+}
+
+.text-glow {
+  text-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+}
